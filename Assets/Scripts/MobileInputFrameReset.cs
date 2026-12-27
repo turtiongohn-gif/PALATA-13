@@ -2,15 +2,12 @@ using UnityEngine;
 
 public class MobileInputFrameReset : MonoBehaviour
 {
-    public static bool InteractPressed { get; private set; }
-    public static bool FlashlightPressed { get; private set; }
-
-    public void PressInteract() => InteractPressed = true;
-    public void PressFlashlight() => FlashlightPressed = true;
-
-    private void LateUpdate()
+    private static bool interactRequested;
+    public void PressInteract() => interactRequested = true;
+    public static bool ConsumeInteract()
     {
-        InteractPressed = false;
-        FlashlightPressed = false;
+        bool value = interactRequested;
+        interactRequested = false;
+        return value;
     }
 }
