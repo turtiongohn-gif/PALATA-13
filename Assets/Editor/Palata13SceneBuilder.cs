@@ -68,8 +68,9 @@ public static class Palata13SceneBuilder
 
     private static Material MakeMaterial(Color color)
     {
-        Material material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-        if (material.shader == null) material.shader = Shader.Find("Standard");
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null) shader = Shader.Find("Standard");
+        Material material = new Material(shader);
         material.color = color;
         return material;
     }
