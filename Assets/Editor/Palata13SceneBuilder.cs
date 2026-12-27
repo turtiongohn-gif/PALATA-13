@@ -122,7 +122,7 @@ public static class Palata13SceneBuilder
         {
             GameObject scare=new GameObject("Scare Trigger "+(i+1)); scare.transform.position=new Vector3(0,1,17+i*18);
             BoxCollider bc=scare.AddComponent<BoxCollider>(); bc.isTrigger=true; bc.size=new Vector3(5,3,3);
-            ScreamerTrigger stg=scare.AddComponent<ScreamerTrigger>(); SetPrivate(stg,"scareImage",scareOverlay); SetPrivate(stg,"oneShot",true);
+            ScreamerTrigger stg=scare.AddComponent<ScreamerTrigger>(); SetPrivate(stg,"scareImage",scareOverlay); SetPrivate(stg,"scareLabel",scareText); SetPrivate(stg,"oneShot",true);\n            string[] scareLines={"НЕ ОБОРАЧИВАЙСЯ","ТЫ УЖЕ БЫЛ ЗДЕСЬ","ПАЦИЕНТ 013"}; SetPrivate(stg,"scareMessage",scareLines[i]);
         }
         GameObject janitor=GameObject.CreatePrimitive(PrimitiveType.Capsule); janitor.name="THE ORDERLY - greybox silhouette"; janitor.transform.position=new Vector3(.4f,1.1f,58); janitor.transform.localScale=new Vector3(.62f,1.1f,.62f); janitor.GetComponent<Renderer>().sharedMaterial=dark;
 
@@ -185,7 +185,7 @@ public static class Palata13SceneBuilder
         for(int i=0;i<titles.Length;i++)
         {
             StoryBeatData beat=ScriptableObject.CreateInstance<StoryBeatData>(); beat.beatId=leaf.ToLower()+"_"+i; beat.title=titles[i]; beat.text=texts[i];
-            string path=folder+"/Beat_"+(i+1)+".asset"; AssetDatabase.CreateAsset(beat,path); result.Add(beat);
+            string path=folder+"/Beat_"+(i+1)+".asset"; if (AssetDatabase.LoadAssetAtPath<StoryBeatData>(path)) AssetDatabase.DeleteAsset(path); AssetDatabase.CreateAsset(beat,path); result.Add(beat);
         }
         return result.ToArray();
     }
@@ -193,6 +193,7 @@ public static class Palata13SceneBuilder
     {
         if(!AssetDatabase.IsValidFolder("Assets/Items")) AssetDatabase.CreateFolder("Assets","Items");
         InventoryItem item=ScriptableObject.CreateInstance<InventoryItem>(); item.itemId="ward13_key"; item.displayName="Ржавый ключ от палаты №13"; item.description="Ключ с биркой 013.";
+        if (AssetDatabase.LoadAssetAtPath<InventoryItem>("Assets/Items/Ward13Key.asset")) AssetDatabase.DeleteAsset("Assets/Items/Ward13Key.asset");
         AssetDatabase.CreateAsset(item,"Assets/Items/Ward13Key.asset"); return item;
     }
     private static void SetPrivate(object obj,string field,object value)
