@@ -15,7 +15,8 @@ public class PlayerInteractor : MonoBehaviour
             current = hit.collider.GetComponentInParent<IInteractable>();
 
         if (promptText) promptText.text = current != null ? current.Prompt : string.Empty;
-        if (current != null && (Input.GetKeyDown(KeyCode.E) || MobileInputFrameReset.InteractPressed))
+        if (current != null && (Input.GetKeyDown(KeyCode.E) || MobileInputFrameReset.ConsumeInteract()))
             current.Interact();
+        else if (current == null) MobileInputFrameReset.ConsumeInteract();
     }
 }
