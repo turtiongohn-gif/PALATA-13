@@ -36,7 +36,6 @@ public static class Palata13SceneBuilder
         CreateBlock("Ward 12 door", new Vector3(-3.25f,1.2f,5), new Vector3(.18f,2.4f,1.8f), rust);
         CreateBlock("Archive door", new Vector3(3.25f,1.2f,29), new Vector3(.18f,2.4f,1.8f), rust);
         CreateBlock("Nurse station window", new Vector3(-3.38f,1.8f,43), new Vector3(.08f,1.2f,3.2f), dark);
-        CreateBlock("Ward 13 door", new Vector3(0,1.35f,63), new Vector3(2.2f,2.7f,.22f), rust);
 
         GameObject player = new GameObject("Player"); player.tag="Player"; player.transform.position=new Vector3(0,1f,0);
         CharacterController cc=player.AddComponent<CharacterController>(); cc.height=1.8f; cc.radius=.32f; cc.center=new Vector3(0,.9f,0);
@@ -106,7 +105,7 @@ public static class Palata13SceneBuilder
         }
         // Nurse storyline is revealed by a readable note in the nurse station.
         GameObject nurseNote=GameObject.CreatePrimitive(PrimitiveType.Cube); nurseNote.name="Елена — аудиозапись"; nurseNote.transform.position=new Vector3(-2.2f,1.1f,45); nurseNote.transform.localScale=new Vector3(.35f,.04f,.25f);
-        ReadableNote note=nurseNote.AddComponent<ReadableNote>(); SetPrivate(note,"noteText","АУДИОЗАПИСЬ ЕЛЕНЫ: Я спрятала ключ в архиве. Если пациент 013 найдёт его, не позволяйте ему открывать дверь в конце коридора.");
+        ReadableNote note=nurseNote.AddComponent<ReadableNote>(); SetPrivate(note,"noteText","АУДИОЗАПИСЬ ЕЛЕНЫ: Я спрятала ключ в архиве. Если пациент 013 найдёт его, не позволяйте ему открывать дверь в конце коридора."); SetPrivate(note,"storyManager",story); SetPrivate(note,"revealNurseStory",true);
         // Inventory key and locked final door.
         InventoryItem key=CreateKeyAsset();
         GameObject pickup=GameObject.CreatePrimitive(PrimitiveType.Cube); pickup.name="Rusty Ward 13 Key"; pickup.transform.position=new Vector3(2.1f,.35f,31); pickup.transform.localScale=new Vector3(.22f,.06f,.08f);
