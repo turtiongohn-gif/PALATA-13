@@ -37,7 +37,7 @@ public static class Palata13SceneBuilder
         CreateBlock("Archive door", new Vector3(3.25f,1.2f,29), new Vector3(.18f,2.4f,1.8f), rust);
         CreateBlock("Nurse station window", new Vector3(-3.38f,1.8f,43), new Vector3(.08f,1.2f,3.2f), dark);
 
-        GameObject player = new GameObject("Player"); player.tag="Player"; player.transform.position=new Vector3(0,1f,0);
+        GameObject player = new GameObject("Player"); player.tag="Player"; player.transform.position=new Vector3(0,0.1f,0);
         CharacterController cc=player.AddComponent<CharacterController>(); cc.height=1.8f; cc.radius=.32f; cc.center=new Vector3(0,.9f,0);
         Camera cam=new GameObject("Main Camera").AddComponent<Camera>(); cam.tag="MainCamera"; cam.transform.SetParent(player.transform,false);
         cam.transform.localPosition=new Vector3(0,.65f,0); cam.fieldOfView=72; cam.backgroundColor=new Color(.025f,.03f,.035f);
