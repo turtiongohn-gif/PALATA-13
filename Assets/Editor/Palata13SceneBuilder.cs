@@ -122,7 +122,8 @@ public static class Palata13SceneBuilder
         {
             GameObject scare=new GameObject("Scare Trigger "+(i+1)); scare.transform.position=new Vector3(0,1,17+i*18);
             BoxCollider bc=scare.AddComponent<BoxCollider>(); bc.isTrigger=true; bc.size=new Vector3(5,3,3);
-            ScreamerTrigger stg=scare.AddComponent<ScreamerTrigger>(); SetPrivate(stg,"scareImage",scareOverlay); SetPrivate(stg,"scareLabel",scareText); SetPrivate(stg,"oneShot",true);\n            string[] scareLines={"НЕ ОБОРАЧИВАЙСЯ","ТЫ УЖЕ БЫЛ ЗДЕСЬ","ПАЦИЕНТ 013"}; SetPrivate(stg,"scareMessage",scareLines[i]);
+            ScreamerTrigger stg=scare.AddComponent<ScreamerTrigger>(); SetPrivate(stg,"scareImage",scareOverlay); SetPrivate(stg,"scareLabel",scareText); SetPrivate(stg,"oneShot",true);
+            string[] scareLines={"НЕ ОБОРАЧИВАЙСЯ","ТЫ УЖЕ БЫЛ ЗДЕСЬ","ПАЦИЕНТ 013"}; SetPrivate(stg,"scareMessage",scareLines[i]);
         }
         GameObject janitor=GameObject.CreatePrimitive(PrimitiveType.Capsule); janitor.name="THE ORDERLY - greybox silhouette"; janitor.transform.position=new Vector3(.4f,1.1f,58); janitor.transform.localScale=new Vector3(.62f,1.1f,.62f); janitor.GetComponent<Renderer>().sharedMaterial=dark;
 
