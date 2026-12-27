@@ -10,6 +10,29 @@ public class ScreamerTrigger : MonoBehaviour
     [SerializeField] private bool oneShot = true;
     [SerializeField] private bool shakeCamera = true;
     private bool used, coolingDown;
+
+    private void Awake()
+    {
+        if (scareAudio) return;
+        scareAudio = gameObject.AddComponent<AudioSource>();
+        scareAudio.playOnAwake = false;
+        scareAudio.spatialBlend = 0f;
+        scareAudio.volume = 0.8f;
+        const int rate = 22050;
+        int count = rate * 1;
+        float[] samples = new float[count];
+        for (int i = 0; i < count; i++)
+        {
+            float t = i / (float)rate;
+            float envelope = Mathf.Clamp01(1f - t) * Mathf.Clamp01(t * 18f);
+            float low = Mathf.Sin(2f * Mathf.PI * (58f + 22f * Mathf.Sin(t * 9f)) * t);
+            float noise = Random.Range(-1f, 1f);
+            samples[i] = (low * 0.55f + noise * 0.45f) * envelope * 0.65f;
+        }
+        AudioClip clip = AudioClip.Create("PALATA13 procedural scare sting", count, 1, rate, false);
+        clip.SetData(samples, 0);
+        scareAudio.clip = clip;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player") || coolingDown || (oneShot && used)) return;
